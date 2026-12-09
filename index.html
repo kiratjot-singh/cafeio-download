@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAFÉIO — Download the Android App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-stripe" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>C A F É I O</span>
+      </div>
+      <span class="topbar-tag">ANDROID EARLY ACCESS · PILOT</span>
+    </header>
+
+    <main class="page">
+      <section class="hero-card">
+        <p class="eyebrow">WELCOME TO CAFÉIO —</p>
+        <h1 class="hero-title">
+          ONE PASS.<br />
+          <span>MANY CAFÉS.</span>
+        </h1>
+        <p class="greeting">
+          Glad you’re here. CAFÉIO connects you to curated independent coffee
+          bars across the city—activate your 30-day pilot pass for 5 fresh
+          specialty pours, walk up to the counter, and scan in seconds.
+        </p>
+
+        <div class="download-box">
+          <div class="download-meta">
+            <span class="meta-label">ANDROID INSTALLER (.APK)</span>
+            <strong class="meta-version">CAFÉIO v1.0 · Pilot Release</strong>
+            <span class="meta-note">Requires Android 8.0 or higher</span>
+          </div>
+
+          <!--
+            APK PLACEHOLDER:
+            1) Drop your built .apk into: cafeio-downloadPage/downloads/cafeio-app.apk
+            2) OR replace the href below with your EAS / GitHub Releases / cloud APK URL.
+          -->
+          <a
+            id="apk-download-btn"
+            class="download-btn"
+            href="./downloads/cafeio-app.apk"
+            download="cafeio-app.apk"
+          >
+            DOWNLOAD CAFÉIO .APK →
+          </a>
+        </div>
+
+        <p id="placeholder-notice" class="placeholder-notice" hidden>
+          APK placeholder active: upload your <code>cafeio-app.apk</code> file to
+          <code>cafeio-downloadPage/downloads/cafeio-app.apk</code> (or update
+          the download link in <code>index.html</code>) to enable live downloads.
+        </p>
+      </section>
+
+      <section class="steps-grid" aria-label="How to install">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h2>Download the APK</h2>
+          <p>
+            Tap <strong>Download CAFÉIO .APK</strong> above to save the
+            installer directly to your Android device.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h2>Allow App Install</h2>
+          <p>
+            Open the downloaded file and allow your browser to install apps if
+            Android prompts you for permission.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h2>Sip Across Partner Cafés</h2>
+          <p>
+            Create your account, activate your 5-cup pilot pass, and redeem a
+            fresh brew at any accepting partner café.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>CAFÉIO · CRAFT COFFEE MEMBERSHIP</span>
+      <span>NEED HELP? CONTACT SUPPORT@CAFEIO.IN</span>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("apk-download-btn");
+        var notice = document.getElementById("placeholder-notice");
+        if (!btn || !notice) return;
+
+        btn.addEventListener("click", function (event) {
+          var href = btn.getAttribute("href") || "";
+          if (!href.startsWith("./downloads/")) return;
+
+          fetch(href, { method: "HEAD" })
+            .then(function (res) {
+              if (!res.ok) {
+                event.preventDefault();
+                notice.hidden = false;
+              }
+            })
+            .catch(function () {
+              // On file:// protocol, allow normal browser handling and show hint if missing
+              notice.hidden = false;
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>
